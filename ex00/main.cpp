@@ -10,9 +10,7 @@ int	main(void)
 	delete zombie1;
 
 	std::cout << std::endl << "--- stack ---" << std::endl;
-	{
 		randomChump("SZombie");
-	}
 
 	return 0;
 }

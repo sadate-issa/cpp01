@@ -1,7 +1,7 @@
 #include "Zombie.hpp"
 #include <iostream>
 
-Zombie::Zombie(std::string _name) : _name(_name)
+Zombie::Zombie(const std::string &name) : _name(name)
 {
 
 }
