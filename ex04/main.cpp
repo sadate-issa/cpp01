@@ -38,6 +38,27 @@ int	main(int ac, char **av)
 	return 0;
 }
 
+### 1. Dans `replaceAll` (3 petites choses)
+
+Imagine la chaîne `"bonsoir bonjour"` où tu remplaces `"bon"` par `"BON"` :
+
+- Il te faut **deux index** :
+    - `lastPos` (initialisé à `0`) : là où tu t'es arrêtée d'écrire.
+    - `pos = content.find(s1, lastPos)` : là où tu trouves le prochain `s1`.
+- Dans la boucle `while (pos != std::string::npos)` :
+    1. Tu **ajoutes** (`+=`, pas `=`) le morceau entre `lastPos` et `pos` : `newContent += content.substr(lastPos, pos - lastPos) + s2;`
+    2. Tu avances `lastPos = pos + s1.length();`
+    3. Tu cherches le suivant : `pos = content.find(s1, lastPos);`
+- Après la boucle, tu ajoutes la fin de la chaîne (`newContent += content.substr(lastPos);`) et tu retournes **`newContent`** (et non `content` !).
+
+### 2. Dans `main` (lire tout le fichier)
+
+Actuellement, `std::getline(in, line);` ne lit que **la première ligne** du fichier !
+
+Mets-le dans une boucle : `while (std::getline(in, line))` pour traiter toutes les lignes (et ajoute `if (!in.eof()) out << "\n";` pour ne pas rajouter un saut de ligne en trop à la toute fin).
+
+Essaie de corriger `replaceAll` et `main` avec ces indices, puis montre-moi le résultat !
+
 
 /* int	main(int ac, char **av)
 {
