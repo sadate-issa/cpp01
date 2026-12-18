@@ -14,6 +14,19 @@ std::string	replaceAll(const std::string& content, const std::string& s1, const 
 	return (content);
 }
 
+std::string	replaceAll(const std::string& content, const std::string& s1, const std::string& s2)
+{
+	//std::string newContent;
+	std::size_t pos = content.find(s1);
+	while (pos != std::string::npos)
+	{
+		newContent = content.substr(0, pos) + s2;
+		pos = s1.length();
+	}
+	return (content);
+}
+
+
 int	main(int ac, char **av)
 {
 	if (ac != 4)
@@ -29,16 +42,20 @@ int	main(int ac, char **av)
 	std::ofstream out((filename + ".replace").c_str());
 	if (!out.is_open())
 		return (std::cout << "Error: cannot create output file" << std::endl, 1);
+
 	std::string line;
-	std::getline(in, line);
-	std::string newLine = replaceAll(line, s1, s2);
-	out << newLine << std::endl;
+	while(std::getline(in, line))
+	{
+		std::string newLine = replaceAll(line, s1, s2);
+		out << newLine << std::endl;
+	}
+	if (!in.eof()) out << "\n";
 	in.close();
 	out.close();
 	return 0;
 }
 
-### 1. Dans `replaceAll` (3 petites choses)
+/* ### 1. Dans `replaceAll` (3 petites choses)
 
 Imagine la chaîne `"bonsoir bonjour"` où tu remplaces `"bon"` par `"BON"` :
 
@@ -57,7 +74,7 @@ Actuellement, `std::getline(in, line);` ne lit que **la première ligne** du fic
 
 Mets-le dans une boucle : `while (std::getline(in, line))` pour traiter toutes les lignes (et ajoute `if (!in.eof()) out << "\n";` pour ne pas rajouter un saut de ligne en trop à la toute fin).
 
-Essaie de corriger `replaceAll` et `main` avec ces indices, puis montre-moi le résultat !
+Essaie de corriger `replaceAll` et `main` avec ces indices, puis montre-moi le résultat ! */
 
 
 /* int	main(int ac, char **av)
